@@ -43,3 +43,10 @@ vim.o.list = true
 
 -- `:q` sur un fichier modifié propose d'enregistrer au lieu d'afficher une erreur.
 vim.o.confirm = true
+
+-- Bordure arrondie par défaut pour toutes les fenêtres flottantes (aide LSP,
+-- diagnostics, plugins). Avec un fond transparent, c'est elle qui les délimite.
+vim.o.winborder = 'rounded'
+
+-- Le mode (NORMAL, INSERT…) est déjà affiché dans la barre de statut.
+vim.o.showmode = false

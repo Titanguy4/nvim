@@ -5,3 +5,6 @@
 require('config.options')
 require('config.keymaps')
 require('config.autocmds')
+-- Les plugins : d'abord la liste (installation + chargement), puis leurs réglages.
+require('plugins')
+require('plugins.ui')

@@ -1,0 +1,17 @@
+{
+  "plugins": {
+    "aether.nvim": {
+      "rev": "b8c6093d26ba274610256221aabc9332a09bc22e",
+      "src": "https://github.com/omacom/aether.nvim",
+      "version": "'v3'"
+    },
+    "mini.icons": {
+      "rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
+      "src": "https://github.com/nvim-mini/mini.icons"
+    },
+    "mini.statusline": {
+      "rev": "5b71f198cf3a2039d1786362274316841379b665",
+      "src": "https://github.com/nvim-mini/mini.statusline"
+    }
+  }
+}

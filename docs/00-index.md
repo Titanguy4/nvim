@@ -5,14 +5,14 @@ tags: [neovim, index]
 
 Construite de zéro, une étape à la fois. Pour chaque étape, il y a une **spec** (ce que je veux et pourquoi) et une **note** (ce que j'ai appris).
 
-| #   | Étape       | Statut     | Spec              | Note |
-| --- | ----------- | ---------- | ----------------- | ---- |
-| 01  | Socle       | faite      | [[specs/01-socle|01-socle]] | [[notes/01-socle|01-socle]] |
-| 02  | Apparence   | à venir    |                   |      |
-| 03  | Navigation  | à venir    |                   |      |
-| 04  | Syntaxe     | à venir    |                   |      |
-| 05  | Code        | à venir    |                   |      |
-| 06  | Git         | à venir    |                   |      |
-| 07  | Confort IA  | à venir    |                   |      |
+| #   | Étape      | Statut    | Spec                                 | Note                         |
+| --- | ---------- | --------- | ------------------------------------ | ---------------------------- |
+| 01  | Socle      | faite     | [[specs/01-socle\|01-socle]]         | [[notes/01-socle\|01-socle]] |
+| 02  | Apparence  | faite     | [[specs/02-apparence\|02-apparence]] | [[notes/02-apparence\|02-apparence]] |
+| 03  | Navigation | à venir   |                                      |                              |
+| 04  | Syntaxe    | à venir   |                                      |                              |
+| 05  | Code       | à venir   |                                      |                              |
+| 06  | Git        | à venir   |                                      |                              |
+| 07  | Confort IA | à venir   |                                      |                              |
 
 Statuts : `à venir` → `brouillon` → `validée` → `faite`.
