@@ -1,0 +1,7 @@
+-- Point d'entrée de Neovim : il ne fait que charger les autres fichiers.
+-- `require('config.options')` charge lua/config/options.lua.
+-- Les options passent en premier : elles définissent la touche leader,
+-- que les raccourcis utilisent.
+require('config.options')
+require('config.keymaps')
+require('config.autocmds')
