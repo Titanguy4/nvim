@@ -28,10 +28,18 @@ require('aether').setup({
     }) do
       hl[group].bg = colors.none
     end
+
+    -- Zone de saisie de telescope : aether lui donne un fond gris et une bordure
+    -- bleue. On l'aligne sur les autres flottantes : transparente, bordure blanc pâle.
+    hl.TelescopePromptNormal = { bg = colors.none }
+    hl.TelescopePromptBorder = { fg = colors.light_fg, bg = colors.none }
   end,
 })
 vim.cmd.colorscheme('aether')
 
 -- Icônes avant la barre de statut, qui les utilise.
 require('mini.icons').setup()
+-- telescope et neo-tree cherchent leurs icônes dans `nvim-web-devicons`.
+-- mini.icons se fait passer pour lui : un seul jeu d'icônes, un plugin de moins.
+MiniIcons.mock_nvim_web_devicons()
 require('mini.statusline').setup()

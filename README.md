@@ -6,12 +6,14 @@ Les specs et les notes de chaque étape sont dans [`docs/`](docs/00-index.md).
 ## Prérequis (macOS)
 
 ```bash
-brew install neovim git
+brew install neovim git ripgrep
 ```
 
 - Neovim **0.12 minimum** (`nvim --version`).
 - Un terminal avec une [Nerd Font](https://www.nerdfonts.com/) (ici kitty + FiraCode Nerd Font) :
   `brew install --cask font-fira-code-nerd-font`.
+- [ripgrep](https://github.com/BurntSushi/ripgrep) (`rg`) : recherche de fichiers et de texte (étape 3).
+- Les outils de développement d'Apple (`make`, `clang`), pour compiler `telescope-fzf-native` : `xcode-select --install`.
 
 Cette liste s'allonge à chaque étape qui a besoin d'un nouvel outil.
 

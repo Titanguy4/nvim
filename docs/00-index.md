@@ -9,7 +9,7 @@ Construite de zéro, une étape à la fois. Pour chaque étape, il y a une **spe
 | --- | ---------- | --------- | ------------------------------------ | ---------------------------- |
 | 01  | Socle      | faite     | [[specs/01-socle\|01-socle]]         | [[notes/01-socle\|01-socle]] |
 | 02  | Apparence  | faite     | [[specs/02-apparence\|02-apparence]] | [[notes/02-apparence\|02-apparence]] |
-| 03  | Navigation | à venir   |                                      |                              |
+| 03  | Navigation | faite     | [[specs/03-navigation\|03-navigation]] | [[notes/03-navigation\|03-navigation]] |
 | 04  | Syntaxe    | à venir   |                                      |                              |
 | 05  | Code       | à venir   |                                      |                              |
 | 06  | Git        | à venir   |                                      |                              |

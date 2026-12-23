@@ -8,3 +8,4 @@ require('config.autocmds')
 -- Les plugins : d'abord la liste (installation + chargement), puis leurs réglages.
 require('plugins')
 require('plugins.ui')
+require('plugins.navigation')

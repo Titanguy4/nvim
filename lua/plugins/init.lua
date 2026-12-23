@@ -2,6 +2,21 @@
 -- Au premier lancement, `vim.pack` clone chaque dépôt (après confirmation)
 -- et note la version exacte dans `nvim-pack-lock.json`.
 -- Les réglages de chaque plugin sont dans les autres fichiers de ce dossier.
+
+-- telescope-fzf-native est écrit en C : il faut le compiler avec `make` après
+-- chaque installation ou mise à jour. `vim.pack` ne le fait pas lui-même, mais
+-- il émet l'événement `PackChanged` (voir `:help vim.pack-events`).
+-- Défini AVANT `vim.pack.add`, sinon l'événement d'installation serait raté.
+vim.api.nvim_create_autocmd('PackChanged', {
+  callback = function(ev)
+    local name, kind = ev.data.spec.name, ev.data.kind
+    if name == 'telescope-fzf-native.nvim' and (kind == 'install' or kind == 'update') then
+      -- `:wait()` attend la fin de la compilation : l'extension est prête dès ce lancement.
+      vim.system({ 'make' }, { cwd = ev.data.path }):wait()
+    end
+  end,
+})
+
 vim.pack.add({
   -- Thème. Son README demande la branche `v3` : `version` accepte une branche.
   { src = 'https://github.com/omacom/aether.nvim', version = 'v3' },
@@ -9,4 +24,14 @@ vim.pack.add({
   'https://github.com/nvim-mini/mini.icons',
   -- Barre de statut.
   'https://github.com/nvim-mini/mini.statusline',
+
+  -- Bibliothèques demandées par telescope et neo-tree.
+  'https://github.com/nvim-lua/plenary.nvim',
+  'https://github.com/MunifTanjim/nui.nvim',
+  -- Sélecteur. `range('*')` = dernière version publiée (tag), comme le conseille son README.
+  { src = 'https://github.com/nvim-telescope/telescope.nvim', version = vim.version.range('*') },
+  -- Tri des résultats de telescope en C (compilé par l'autocommande ci-dessus).
+  'https://github.com/nvim-telescope/telescope-fzf-native.nvim',
+  -- Arbre de fichiers. `range('3')` = dernière version 3.x, exemple de son README.
+  { src = 'https://github.com/nvim-neo-tree/neo-tree.nvim', version = vim.version.range('3') },
 })
