@@ -4,7 +4,7 @@ tags: [neovim, note]
 ---
 # 03 - Navigation : ce que j'ai appris
 
-Spec : [[specs/03-navigation|03-navigation]] · Index : [[00-index]]
+Specs : [[specs/03-navigation|03-navigation]], [[specs/03b-projets|03b-projets]] · Index : [[00-index]]
 
 ## Concepts
 
@@ -17,6 +17,8 @@ Spec : [[specs/03-navigation|03-navigation]] · Index : [[00-index]]
 - **Raccourcis propres à une fenêtre** : `window.mappings` de neo-tree ne change les touches **que** dans l'arbre (`l` = `open`, `h` = `close_node`). → `:help neo-tree-mappings`
 - **Désactiver un plugin intégré** : `vim.g.loaded_netrwPlugin = 1` fait croire à netrw qu'il est déjà chargé, donc il ne se charge pas. Doc : section *PREVENTING LOADING* de `netrw.txt`, injoignable par `:help` maintenant que netrw est désactivé.
 - **Lua** : `local x = ...` crée une variable visible seulement dans le fichier (→ `:help lua-local`). On peut passer une fonction sans l'appeler : `builtin.find_files` (la fonction) et non `builtin.find_files()` (son résultat). → `:help lua-function`
+- **Dossier de travail** (`:pwd`) : le point de départ de telescope et de neo-tree. project.nvim le place à la racine du projet du fichier ouvert (`.git`, `package.json`...) et retient chaque projet visité. → `:help current-directory`, `:help project.txt`
+- **Notation des touches** : `<CR>` Entrée, `<Esc>` Échap, `<C-n>` Ctrl+n, `<S-Tab>` Maj+Tab. → `:help key-notation`
 - **`<Cmd>...<CR>`** dans un raccourci lance une commande Ex sans passer par la ligne de commande. → `:help <Cmd>`
 
 ## Raccourcis ajoutés
@@ -28,7 +30,9 @@ Spec : [[specs/03-navigation|03-navigation]] · Index : [[00-index]]
 | `<leader>fb` | Chercher parmi les buffers ouverts |
 | `<leader>fh` | Chercher dans l'aide |
 | `<leader>fr` | Rouvrir la dernière recherche |
+| `<leader>fo` | Rouvrir un fichier récent |
 | `<leader>fk` | Chercher un raccourci (par sa description) |
+| `<leader>fp` | Changer de projet (puis `<CR>` : chercher un fichier dedans, `<C-s>` : du texte) |
 | `<leader>e` | Ouvrir/fermer l'arbre, sur le fichier courant |
 
 Dans telescope : `<C-n>`/`<C-p>`, `<CR>`, `<C-x>`/`<C-v>` (splits), `<C-/>` ou `?` (aide).

@@ -34,4 +34,6 @@ vim.pack.add({
   'https://github.com/nvim-telescope/telescope-fzf-native.nvim',
   -- Arbre de fichiers. `range('3')` = dernière version 3.x, exemple de son README.
   { src = 'https://github.com/nvim-neo-tree/neo-tree.nvim', version = vim.version.range('3') },
+  -- Projets : détecte la racine du projet, y fait `:cd`, retient les projets visités.
+  'https://github.com/DrKJeff16/project.nvim',
 })
