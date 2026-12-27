@@ -14,6 +14,15 @@ vim.api.nvim_create_autocmd('PackChanged', {
       -- `:wait()` attend la fin de la compilation : l'extension est prête dès ce lancement.
       vim.system({ 'make' }, { cwd = ev.data.path }):wait()
     end
+    -- Après une mise à jour de nvim-treesitter, ses parsers doivent suivre (README du plugin).
+    -- `:TSUpdate` vient du plugin : on le charge d'abord s'il ne l'est pas encore
+    -- (exemple de `:help vim.pack-events`).
+    if name == 'nvim-treesitter' and kind == 'update' then
+      if not ev.data.active then
+        vim.cmd.packadd('nvim-treesitter')
+      end
+      vim.cmd('TSUpdate')
+    end
   end,
 })
 
@@ -36,4 +45,10 @@ vim.pack.add({
   { src = 'https://github.com/nvim-neo-tree/neo-tree.nvim', version = vim.version.range('3') },
   -- Projets : détecte la racine du projet, y fait `:cd`, retient les projets visités.
   'https://github.com/DrKJeff16/project.nvim',
+
+  -- Installe des outils dans ~/.local/share/nvim/mason (ici `tree-sitter-cli`, plus tard les serveurs LSP).
+  'https://github.com/mason-org/mason.nvim',
+  -- Parsers treesitter et leurs règles de coloration. Branche `main` (par défaut) :
+  -- les tags `v0.x` sont ceux de l'ancienne version, figée.
+  'https://github.com/nvim-treesitter/nvim-treesitter',
 })

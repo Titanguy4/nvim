@@ -13,7 +13,8 @@ brew install neovim git ripgrep
 - Un terminal avec une [Nerd Font](https://www.nerdfonts.com/) (ici kitty + FiraCode Nerd Font) :
   `brew install --cask font-fira-code-nerd-font`.
 - [ripgrep](https://github.com/BurntSushi/ripgrep) (`rg`) : recherche de fichiers et de texte (étape 3).
-- Les outils de développement d'Apple (`make`, `clang`), pour compiler `telescope-fzf-native` : `xcode-select --install`.
+- Les outils de développement d'Apple (`make`, `clang`), pour compiler `telescope-fzf-native` et les parsers treesitter : `xcode-select --install`.
+- Rien d'autre pour treesitter (étape 4) : au premier lancement, Mason installe `tree-sitter-cli` dans `~/.local/share/nvim/mason`, puis les parsers se compilent en arrière-plan (une à deux minutes). Il utilise `curl`, `tar`, `unzip` et `gzip`, déjà fournis par macOS.
 
 Cette liste s'allonge à chaque étape qui a besoin d'un nouvel outil.
 

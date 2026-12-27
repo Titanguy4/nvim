@@ -50,3 +50,13 @@ vim.o.winborder = 'rounded'
 
 -- Le mode (NORMAL, INSERT…) est déjà affiché dans la barre de statut.
 vim.o.showmode = false
+
+-- Les fichiers s'ouvrent tout dépliés : on replie à la demande avec `zc`, `zM`...
+-- (le repli par treesitter est activé dans plugins/syntaxe.lua).
+vim.o.foldlevelstart = 99
+-- Un bloc replié affiche sa première ligne avec ses couleurs (signature de fonction,
+-- balise ouvrante, premier import), comme VS Code, au lieu du résumé « +-- 5 lignes ».
+-- Le fond gris du groupe `Folded` (thème) montre que la ligne cache un bloc.
+vim.o.foldtext = ''
+-- Pas de points de remplissage après la ligne repliée (voir `:help 'fillchars'`).
+vim.opt.fillchars:append('fold: ')
