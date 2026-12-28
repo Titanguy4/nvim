@@ -64,4 +64,7 @@ vim.pack.add({
   -- Panneau des erreurs du projet, mis à jour en direct. Branche `main` (par défaut) :
   -- la dernière version publiée (v3.7.1, 2025) plante avec Neovim 0.12 (issue #694).
   'https://github.com/folke/trouble.nvim',
+
+  -- Fenêtre d'aide : après `<leader>`, `g`... liste les touches suivantes et leur `desc`.
+  'https://github.com/nvim-mini/mini.clue',
 })

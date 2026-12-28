@@ -12,3 +12,5 @@ require('plugins.navigation')
 require('plugins.syntaxe')
 require('plugins.lsp')
 require('plugins.edition')
+-- En dernier : l'aide aux raccourcis doit voir tous les autres raccourcis.
+require('plugins.raccourcis')
