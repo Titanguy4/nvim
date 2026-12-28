@@ -42,4 +42,34 @@ require('mini.icons').setup()
 -- telescope et neo-tree cherchent leurs icônes dans `nvim-web-devicons`.
 -- mini.icons se fait passer pour lui : un seul jeu d'icônes, un plugin de moins.
 MiniIcons.mock_nvim_web_devicons()
-require('mini.statusline').setup()
+
+-- Contenu de la barre : celui par défaut (exemple de `:help MiniStatusline-example-content`),
+-- sauf les diagnostics. Ceux de mini.statusline sont gris comme le reste ;
+-- `vim.diagnostic.status()` (natif) affiche `E:1 W:3` avec la couleur de chaque niveau.
+require('mini.statusline').setup({
+  content = {
+    active = function()
+      local mode, mode_hl = MiniStatusline.section_mode({ trunc_width = 120 })
+      local git           = MiniStatusline.section_git({ trunc_width = 40 })
+      local diff          = MiniStatusline.section_diff({ trunc_width = 75 })
+      local lsp           = MiniStatusline.section_lsp({ trunc_width = 75 })
+      local filename      = MiniStatusline.section_filename({ trunc_width = 140 })
+      local fileinfo      = MiniStatusline.section_fileinfo({ trunc_width = 120 })
+      local location      = MiniStatusline.section_location({ trunc_width = 75 })
+      local search        = MiniStatusline.section_searchcount({ trunc_width = 75 })
+
+      return MiniStatusline.combine_groups({
+        { hl = mode_hl,                  strings = { mode } },
+        { hl = 'MiniStatuslineDevinfo',  strings = { git, diff } },
+        -- Une chaîne seule, hors groupe : elle garde ses propres couleurs.
+        vim.diagnostic.status(),
+        { hl = 'MiniStatuslineDevinfo',  strings = { lsp } },
+        '%<', -- point où couper si la fenêtre est trop étroite
+        { hl = 'MiniStatuslineFilename', strings = { filename } },
+        '%=', -- la suite est alignée à droite
+        { hl = 'MiniStatuslineFileinfo', strings = { fileinfo } },
+        { hl = mode_hl,                  strings = { search, location } },
+      })
+    end,
+  },
+})

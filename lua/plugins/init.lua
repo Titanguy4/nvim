@@ -51,4 +51,17 @@ vim.pack.add({
   -- Parsers treesitter et leurs règles de coloration. Branche `main` (par défaut) :
   -- les tags `v0.x` sont ceux de l'ancienne version, figée.
   'https://github.com/nvim-treesitter/nvim-treesitter',
+
+  -- Réglages par défaut des serveurs LSP (commande, racine du projet), un fichier
+  -- par serveur dans son dossier `lsp/`. Activés avec `vim.lsp.enable()` dans lsp.lua.
+  'https://github.com/neovim/nvim-lspconfig',
+  -- Formatage à la sauvegarde (Prettier, ou le serveur LSP à défaut).
+  { src = 'https://github.com/stevearc/conform.nvim', version = vim.version.range('*') },
+  -- Ferme parenthèses, crochets, accolades et guillemets pendant la frappe.
+  'https://github.com/nvim-mini/mini.pairs',
+  -- Ferme et renomme les balises HTML, Vue, TSX, à l'aide des parsers treesitter.
+  'https://github.com/windwp/nvim-ts-autotag',
+  -- Panneau des erreurs du projet, mis à jour en direct. Branche `main` (par défaut) :
+  -- la dernière version publiée (v3.7.1, 2025) plante avec Neovim 0.12 (issue #694).
+  'https://github.com/folke/trouble.nvim',
 })

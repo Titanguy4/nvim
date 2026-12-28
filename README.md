@@ -16,6 +16,11 @@ brew install neovim git ripgrep
 - Les outils de développement d'Apple (`make`, `clang`), pour compiler `telescope-fzf-native` et les parsers treesitter : `xcode-select --install`.
 - Rien d'autre pour treesitter (étape 4) : au premier lancement, Mason installe `tree-sitter-cli` dans `~/.local/share/nvim/mason`, puis les parsers se compilent en arrière-plan (une à deux minutes). Il utilise `curl`, `tar`, `unzip` et `gzip`, déjà fournis par macOS.
 
+- Pour le LSP (étape 5) : Mason installe seul les serveurs et Prettier dans `~/.local/share/nvim/mason` (`:restart` une fois l'installation finie). Il lui faut :
+  - Node.js (`node`, `npm`) pour vtsls, le serveur Vue et Prettier ;
+  - Java 21+ pour jdtls. Si Mason n'arrive pas à l'installer (fichier retiré du serveur d'Eclipse, voir `:Mason`), l'installer à la main (`brew install jdtls` sur macOS) : lspconfig lance le `jdtls` du PATH ;
+  - Go pour gopls, Rust pour rust-analyzer : `brew install go rustup`, puis `rustup default stable`. Le `rustup` de Homebrew ne s'ajoute pas au PATH : mettre `export PATH="$(brew --prefix rustup)/bin:$PATH"` dans `~/.zshrc`.
+
 Cette liste s'allonge à chaque étape qui a besoin d'un nouvel outil.
 
 ## Installation
