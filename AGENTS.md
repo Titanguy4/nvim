@@ -56,7 +56,6 @@ Ne créer un fichier que quand une étape en a besoin.
 4. **Syntaxe** : treesitter pour mes langages uniquement.
 5. **Code** : LSP, complétion, formatage à la sauvegarde.
 6. **Git** : signes dans la marge et relecture de diffs (pour relire le code écrit par l'IA).
-7. **Confort IA** : copier chemin + ligne, copier une sélection en bloc de code, recharger les fichiers modifiés hors de Neovim.
 
 **Ne jamais passer à l'étape suivante sans mon feu vert.**
 

@@ -15,6 +15,5 @@ Construite de zéro, une étape à la fois. Pour chaque étape, il y a une **spe
 | 05  | Code       | faite     | [[specs/05-code\|05-code]]           | [[notes/05-code\|05-code]] |
 | 05b | Raccourcis | faite     | [[specs/05b-raccourcis\|05b-raccourcis]] | [[notes/05b-raccourcis\|05b-raccourcis]] |
 | 06  | Git        | faite     | [[specs/06-git\|06-git]]             | [[notes/06-git\|06-git]] |
-| 07  | Confort IA | à venir   |                                      |                              |
 
 Statuts : `à venir` → `brouillon` → `validée` → `faite`.
