@@ -8,6 +8,7 @@
 -- il émet l'événement `PackChanged` (voir `:help vim.pack-events`).
 -- Défini AVANT `vim.pack.add`, sinon l'événement d'installation serait raté.
 vim.api.nvim_create_autocmd('PackChanged', {
+  desc = 'Compiler fzf-native, mettre à jour les parsers treesitter',
   callback = function(ev)
     local name, kind = ev.data.spec.name, ev.data.kind
     if name == 'telescope-fzf-native.nvim' and (kind == 'install' or kind == 'update') then
@@ -46,7 +47,7 @@ vim.pack.add({
   -- Projets : détecte la racine du projet, y fait `:cd`, retient les projets visités.
   'https://github.com/DrKJeff16/project.nvim',
 
-  -- Installe des outils dans ~/.local/share/nvim/mason (ici `tree-sitter-cli`, plus tard les serveurs LSP).
+  -- Installe des outils dans ~/.local/share/nvim/mason : tree-sitter, serveurs LSP, prettier.
   'https://github.com/mason-org/mason.nvim',
   -- Parsers treesitter et leurs règles de coloration. Branche `main` (par défaut) :
   -- les tags `v0.x` sont ceux de l'ancienne version, figée.

@@ -1,7 +1,7 @@
 -- Syntaxe : parsers treesitter (nvim-treesitter), coloration et repli (intégrés à Neovim).
 
 -- Mason ajoute son dossier `bin` au PATH de Neovim : les outils qu'il installe
--- (ici `tree-sitter`) ne sont visibles que depuis Neovim.
+-- (tree-sitter, serveurs LSP, prettier) ne sont visibles que depuis Neovim.
 require('mason').setup()
 
 -- Un parser par langage. Les noms sont ceux de nvim-treesitter (`:help nvim-treesitter`).

@@ -1,6 +1,6 @@
 -- Aide aux raccourcis : après une touche de début, une fenêtre liste les touches
 -- suivantes avec leur `desc`. Version réduite de `:help MiniClue-examples`.
--- Chargé en dernier : mini.clue doit voir tous les raccourcis déjà créés.
+-- Chargé en dernier par init.lua, pour voir tous les autres raccourcis.
 local miniclue = require('mini.clue')
 miniclue.setup({
   -- Les touches qui ouvrent l'aide. `mode` : 'n' = normal, 'x' = visuel.

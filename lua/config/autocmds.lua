@@ -9,9 +9,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   group = groupe,
   desc = 'Surligner le texte copié',
   callback = function()
-    vim.hl.on_yank({
-      timeout=300
-    })
+    vim.hl.on_yank({ timeout = 300 })
   end,
 })
 

@@ -33,7 +33,7 @@ vim.o.scrolloff = 8
 vim.o.splitright = true
 vim.o.splitbelow = true
 
--- Indentation par défaut : 2 espaces. Les filetypes et le formateur pourront imposer leur style.
+-- Indentation par défaut : 2 espaces. Les filetypes et le formateur peuvent imposer le leur.
 vim.o.expandtab = true
 vim.o.shiftwidth = 2
 vim.o.tabstop = 2
@@ -59,4 +59,5 @@ vim.o.foldlevelstart = 99
 -- Le fond gris du groupe `Folded` (thème) montre que la ligne cache un bloc.
 vim.o.foldtext = ''
 -- Pas de points de remplissage après la ligne repliée (voir `:help 'fillchars'`).
+-- `vim.opt` (et non `vim.o`) pour `:append` : ajoute à la liste sans écraser le reste.
 vim.opt.fillchars:append('fold: ')

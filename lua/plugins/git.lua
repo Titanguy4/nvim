@@ -39,6 +39,7 @@ local function ouvrir_lazygit()
     width = largeur,
     height = hauteur,
     col = math.floor((vim.o.columns - largeur) / 2),
+    -- `+ 2` : la bordure ajoute une ligne en haut et une en bas.
     row = math.floor((vim.o.lines - vim.o.cmdheight - (hauteur + 2)) / 2),
     border = 'rounded',
   })
@@ -95,7 +96,7 @@ require('atlas').setup({
     },
   },
 })
--- atlas trouve le repo à partir du dossier du buffer actif (puis de `:pwd` s'il n'a pas de nom) :
--- depuis le buffer « dossier » de `nvim .`, il cherche dans le dossier parent et ne trouve rien.
--- La liste complète des PR/MR reste accessible avec `:Atlas pulls`.
+-- atlas cherche le repo depuis le dossier du buffer actif : lancé depuis le buffer
+-- « dossier » de `nvim .`, il regarde le dossier parent et ne trouve rien. Ouvrir un fichier d'abord.
+-- La liste complète des PR/MR : `:Atlas pulls`.
 vim.keymap.set('n', '<leader>gr', '<Cmd>Atlas review<CR>', { desc = 'Relire une PR/MR' })

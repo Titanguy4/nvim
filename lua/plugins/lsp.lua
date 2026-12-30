@@ -11,10 +11,10 @@ local outils = {
   'lua-language-server',                      -- Lua, pour cette config
 }
 
--- Installe les outils manquants, en arrière-plan. Même principe que `tree-sitter-cli`
--- à l'étape 4 : seulement si la commande est introuvable, qu'elle vienne de Mason ou
--- d'ailleurs (`brew install jdtls`). Un serveur installé pendant ce lancement démarre
--- au prochain (`:restart`).
+-- Installe les outils manquants, en arrière-plan, comme `tree-sitter-cli` dans syntaxe.lua :
+-- seulement si la commande est introuvable, qu'elle vienne de Mason ou d'ailleurs
+-- (`brew install jdtls`). Un serveur installé pendant ce lancement démarre au prochain
+-- (`:restart`).
 local registre = require('mason-registry')
 registre.refresh(function()
   for _, nom in ipairs(outils) do
@@ -51,7 +51,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
   desc = 'Complétion LSP et raccourcis du buffer',
   callback = function(args)
     -- Avec un serveur, les propositions viennent de lui seul : `o` = l'omnifunc, que Neovim
-    -- relie au LSP. Mélangés, les mots du buffer passaient avant (`Math.ma` → `Math.Math`).
+    -- relie au LSP. Sinon les mots du buffer passent avant les siennes (`Math.ma` → `Math.Math`).
     vim.bo[args.buf].complete = 'o'
     -- Option locale au buffer : pas de menu ailleurs (recherche telescope, Markdown...).
     vim.bo[args.buf].autocomplete = true
