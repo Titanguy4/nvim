@@ -1,0 +1,5 @@
+# Complète ma config lazygit quand il est lancé depuis Neovim (<leader>gg, voir lua/plugins/git.lua).
+# `nvim-remote` : un fichier ouvert depuis lazygit (touche `e`) s'ouvre dans un nouvel
+# onglet du Neovim parent, au lieu d'un Neovim lancé à l'intérieur du terminal.
+os:
+  editPreset: nvim-remote

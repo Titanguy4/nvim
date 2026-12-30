@@ -67,4 +67,11 @@ vim.pack.add({
 
   -- Fenêtre d'aide : après `<leader>`, `g`... liste les touches suivantes et leur `desc`.
   'https://github.com/nvim-mini/mini.clue',
+
+  -- Git : signes dans la marge, navigation et actions sur les blocs modifiés.
+  { src = 'https://github.com/lewis6991/gitsigns.nvim', version = vim.version.range('*') },
+  -- Relecture des changements, côte à côte façon VS Code (`:CodeDiff`).
+  { src = 'https://github.com/esmuellert/codediff.nvim', version = vim.version.range('*') },
+  -- PR GitHub et MR GitLab. Jeune et annoncé instable : figé sur sa dernière version publiée.
+  { src = 'https://github.com/emrearmagan/atlas.nvim', version = vim.version.range('*') },
 })

@@ -21,6 +21,12 @@ brew install neovim git ripgrep
   - Java 21+ pour jdtls. Si Mason n'arrive pas à l'installer (fichier retiré du serveur d'Eclipse, voir `:Mason`), l'installer à la main (`brew install jdtls` sur macOS) : lspconfig lance le `jdtls` du PATH ;
   - Go pour gopls, Rust pour rust-analyzer : `brew install go rustup`, puis `rustup default stable`. Le `rustup` de Homebrew ne s'ajoute pas au PATH : mettre `export PATH="$(brew --prefix rustup)/bin:$PATH"` dans `~/.zshrc`.
 
+- Pour git (étape 6) :
+  - `brew install lazygit gh`, puis `gh auth login` (PR GitHub) ;
+  - pour les MR GitLab : un [jeton personnel](https://gitlab.com/-/user_settings/personal_access_tokens) avec le droit `api`, dans `~/.zshrc` (**jamais dans ce repo**) : `export GITLAB_TOKEN="..."` ;
+  - codediff télécharge seul deux petits binaires au premier `:CodeDiff` (`curl`, déjà fourni par macOS) ;
+  - `:checkhealth atlas` dit ce qui manque.
+
 Cette liste s'allonge à chaque étape qui a besoin d'un nouvel outil.
 
 ## Installation

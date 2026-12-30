@@ -5,9 +5,24 @@
       "src": "https://github.com/omacom/aether.nvim",
       "version": "'v3'"
     },
+    "atlas.nvim": {
+      "rev": "f234e13e26f4aa55312399f8a8306fe7f731e4e2",
+      "src": "https://github.com/emrearmagan/atlas.nvim",
+      "version": ">=0.0.0"
+    },
+    "codediff.nvim": {
+      "rev": "5e9cbc13c5b542813a43217cb2d8d4cd30854899",
+      "src": "https://github.com/esmuellert/codediff.nvim",
+      "version": ">=0.0.0"
+    },
     "conform.nvim": {
       "rev": "3543d000dafbc41cc7761d860cfdb24e82154f75",
       "src": "https://github.com/stevearc/conform.nvim",
+      "version": ">=0.0.0"
+    },
+    "gitsigns.nvim": {
+      "rev": "a462f416e2ce4744531c6256252dee99a7d34a83",
+      "src": "https://github.com/lewis6991/gitsigns.nvim",
       "version": ">=0.0.0"
     },
     "mason.nvim": {
